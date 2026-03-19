@@ -1,38 +1,49 @@
-import "./App.css";
-import { Book } from "./components/Book";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
 import Counter from "./components/Counter/Counter";
-import GoldPriceCalculator from "./components/GoldPriceCalculator";
-import Greeting from "./components/Greeting/Greeting";
-import Hero from "./components/Hero/Hero";
-import { ProfileCard } from "./components/ProfileCard/ProfileCard";
-import Tool from "./components/Tool/Tool";
+import SpaceMissionForm from "./components/SpaceMissionForm/SpaceMissionForm";
+import MainLayout from "./layouts/MainLayout";
+import NotFound from "./pages/NotFound";
+import Contacts from "./pages/Contacts";
+import About from "./pages/About";
+import ProfileLayout from "./layouts/ProfileLayout";
+import PersonalInfo from "./pages/PersonalInfo";
+import Settings from "./pages/Settings";
+import ProductPage from "./pages/ProductPage";
+import UsersPage from "./pages/UsersPage";
+import RegisterPage from "./pages/RegisterPage/RegisterPage";
+import LoginPage from "./pages/LoginPage";
+import CategoriesPage from "./pages/CategoriesPage";
+import { CreateCategoryPage } from "./pages/CreateCategoryPage";
+import Toggle from "./components/Toggle";
 
-const bookProps = {
-  avatar:
-    "https://upload.wikimedia.org/wikipedia/commons/5/51/1984_first_edition_cover.jpg",
-  author: "George Orwell",
-  year: 1948,
-  title: "1984",
-};
 function App() {
   return (
     <>
-      <h1>Hello React</h1>
-      <Tool />
-      <Greeting name="John" />
-      <Greeting name="Bob" />
-      <Greeting name="Ioann" age={20} />
-      <Hero />
-      <Counter />
-      <GoldPriceCalculator />
-      <Book {...bookProps} />
-      <ProfileCard
-        name={"John Dawson"}
-        description={"Fake person"}
-        avatar={
-          "https://old.lva.virginia.gov/public/dvb/images/DawsonJohn_StMemin.jpg"
-        }
-      />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="/counter" element={<Counter />} />
+            <Route path="/space-mission" element={<SpaceMissionForm />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contacts" element={<Contacts />} />
+            <Route path="/products/:id" element={<ProductPage />} />
+            <Route path="/users" element={<UsersPage />} />
+            <Route path="/signup" element={<RegisterPage />} />
+            <Route path="/signin" element={<LoginPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/categories/create" element={<CreateCategoryPage />} />
+            <Route path="/toggle" element={<Toggle />} />
+
+            <Route path="/profile" element={<ProfileLayout />}>
+              <Route path="/profile/settings" element={<Settings />} />
+              <Route path="/profile/personal-info" element={<PersonalInfo />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
     </>
   );
 }
