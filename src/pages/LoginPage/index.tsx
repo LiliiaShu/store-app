@@ -1,10 +1,13 @@
 import axios from "axios";
 import { Formik, Form, Field } from "formik";
+import useAuth from "../../hooks/useAuth";
 
 interface LoginValus {
   email: string;
   password: string;
 }
+
+const PROFILE_URL = "https://api.escuelajs.co/api/v1/auth/profile";
 async function fetchLogin(values: LoginValus) {
   const LOGIN_URL = "https://api.escuelajs.co/api/v1/auth/login";
   const { data, status } = await axios.post(LOGIN_URL, values);
@@ -13,6 +16,7 @@ async function fetchLogin(values: LoginValus) {
   localStorage.setItem("access_token", access_token);
 }
 const LoginPage = () => {
+  const { setUser } = useAuth();
   const initialValues: LoginValus = {
     email: "",
     password: "",
@@ -22,8 +26,21 @@ const LoginPage = () => {
       <h1>Sign in</h1>
       <Formik
         initialValues={initialValues}
-        onSubmit={(values, actions) => {
-          fetchLogin(values);
+        onSubmit={async (values, actions) => {
+          await fetchLogin(values);
+
+          const accessToken = localStorage.getItem("access_token");
+
+          const config = {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          };
+          // получили юзера с сервера по токену
+          const { data } = await axios.get(PROFILE_URL, config);
+          // сохранили этого юзера в контекст
+          setUser(data);
+
           actions.setSubmitting(false);
         }}
       >

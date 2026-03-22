@@ -19,10 +19,11 @@ export default function ProductList() {
       <h2>Products</h2>
       <ul>
         {products.map((product) => (
-          <li key={product.id}><Link to={`/products/${product.id}`}>{product.title}</Link>
+          <li key={product.id}>
+            <Link to={`/products/${product.id}`}>{product.title}</Link>
           </li>
         ))}
-        </ul>
+      </ul>
     </div>
   );
 }
