@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import type Product from "../../types/Product";
-import useCart from "../../components/CartNumber/useCart";
-import { Button } from "../../components/ui/Button/Button";
-
 
 export default function ProductPage() {
   const { id } = useParams();
-// ничего не принимает, возвращает объект в котором переменные пути
+  // ничего не принимает, возвращает объект в котором переменные пути
   // path variable
   // - используется для доступа к значениям переменных путей
   const [product, setProduct] = useState<Product | undefined>(undefined);
@@ -20,13 +17,12 @@ export default function ProductPage() {
     }
     fetchProduct();
   }, [id]);
-  const { handlePlus } = useCart();
+
   return (
     <div>
       <h1>{product?.title}</h1>
       <img src={product?.images[0]} alt={product?.title} />
       <p>{product?.price}</p>
-      <Button onClick={() => product && handlePlus(product)}>В корзину</Button>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import styles from "./NavBar.module.css";
 import clsx from "clsx";
 import LogoutButton from "../LogoutButton";
 import useAuth from "../../hooks/useAuth";
+import useCartCount from "../../hooks/useCart";
 
 const getClasses = ({ isActive }: { isActive: boolean }) =>
   clsx(styles.link, isActive && styles.active);
@@ -60,11 +61,12 @@ const authLinks = (
 );
 export default function NavBar() {
   const { user } = useAuth();
-
+  const { count } = useCartCount();
   return (
     <nav className={styles.navBar}>
       {generalLinks}
       {user ? signedUpUserLinks : authLinks}
+      Cart{count}
     </nav>
   );
 }

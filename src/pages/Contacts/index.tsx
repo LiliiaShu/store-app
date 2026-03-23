@@ -1,3 +1,7 @@
+import { useContext } from "react";
+import { CartContext } from "../../context/CartContext";
+
 export default function Contacts() {
-  return <div>Contacts</div>;
+  const { count } = useContext(CartContext);
+  return <div>Contacts{count}</div>;
 }

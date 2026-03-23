@@ -1,4 +1,4 @@
-import useToggle from "./useToggle";
+import useToggle from "../../hooks/useToggle";
 
 interface Props {
   value: boolean;

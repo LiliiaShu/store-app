@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import type Product from "../../types/Product";
 import { Link } from "react-router";
+import useCartCount from "../../hooks/useCart";
+import { Button } from "../ui/Button/Button";
 
 export default function ProductList() {
   const [products, setProducts] = useState<Product[]>([]);
-
+  const { increment, decrement } = useCartCount();
   useEffect(() => {
     async function fetchProducts() {
       const res = await fetch("https://api.escuelajs.co/api/v1/products");
@@ -21,6 +23,8 @@ export default function ProductList() {
         {products.map((product) => (
           <li key={product.id}>
             <Link to={`/products/${product.id}`}>{product.title}</Link>
+            <Button onClick={increment}>+</Button>
+            <Button onClick={decrement}>-</Button>
           </li>
         ))}
       </ul>
